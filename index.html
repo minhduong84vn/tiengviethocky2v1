@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>📚 Thi Tiếng Việt Lớp 1 – Cánh Diều HK2</title>
+  <meta name="description" content="Ứng dụng luyện thi Tiếng Việt lớp 1 học kỳ 2 – Chương trình Cánh Diều. Dành cho học sinh tiểu học Việt Nam." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     APP HEADER (hiển thị trên mọi màn hình trừ khi thi)
+     ============================================================ -->
+<header class="app-header" id="app-header">
+  <div class="header-inner">
+    <span class="header-logo">📚</span>
+    <div class="header-title">
+      <h1>Tiếng Việt Lớp 1 – HK2</h1>
+      <p>Chương trình Cánh Diều · Thư viện đề thi trực tuyến</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     SCREEN 1: TRANG CHỦ
+     ============================================================ -->
+<section id="screen-home" class="screen active">
+  <div class="main-container">
+
+    <!-- Hero -->
+    <div class="home-hero">
+      <div class="hero-icon">🌟</div>
+      <h2>Luyện thi Tiếng Việt</h2>
+      <p>Ôn luyện kiến thức học kỳ 2 · Đọc hiểu · Chính tả · Luyện từ và câu</p>
+      <div id="current-student-info"></div>
+    </div>
+
+    <!-- Form nhập thông tin học sinh -->
+    <div id="student-form-section">
+      <div class="form-card">
+        <h3>✏️ Nhập thông tin học sinh</h3>
+        <form id="student-form" autocomplete="off">
+          <div class="form-group">
+            <label for="input-name">👤 Họ và tên học sinh</label>
+            <input
+              type="text"
+              id="input-name"
+              placeholder="Ví dụ: Nguyễn Văn An"
+              maxlength="60"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-class">🏫 Lớp</label>
+              <input
+                type="text"
+                id="input-class"
+                placeholder="Ví dụ: 1A"
+                maxlength="10"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="input-school">🏛️ Trường</label>
+              <input
+                type="text"
+                id="input-school"
+                placeholder="Tên trường tiểu học"
+                maxlength="80"
+                required
+              />
+            </div>
+          </div>
+          <button type="submit" class="btn-submit-form">
+            🚀 Bắt đầu ôn luyện!
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Nút hành động (ẩn cho đến khi nhập thông tin) -->
+    <div id="action-buttons" class="action-buttons hidden">
+      <button class="btn btn-primary" id="btn-library">
+        📋 Chọn đề thi
+      </button>
+      <button class="btn btn-secondary" id="btn-history">
+        📊 Lịch sử
+      </button>
+    </div>
+
+    <!-- Tính năng nổi bật -->
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h4>5 Bộ đề thi</h4>
+        <p>Cơ bản đến nâng cao, bám sát chương trình</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏱️</div>
+        <h4>Đếm ngược thời gian</h4>
+        <p>Luyện thi đúng thời gian thực tế</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h4>Chấm điểm tự động</h4>
+        <p>Kết quả và giải thích ngay sau thi</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h4>Xếp loại chuẩn</h4>
+        <p>Đánh giá theo chuẩn Thông tư 27</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h4>Dùng mọi thiết bị</h4>
+        <p>Máy tính, điện thoại, máy tính bảng</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔖</div>
+        <h4>Lưu lịch sử</h4>
+        <p>Theo dõi tiến độ học tập của bé</p>
+      </div>
+    </div>
+
+    <!-- Thông tin chương trình -->
+    <div class="program-info-card" style="background:white;border-radius:16px;box-shadow:0 4px 20px rgba(74,144,226,.12);padding:20px 22px;margin-top:20px;border-left:5px solid #4A90E2;">
+      <h4 style="font-size:.95rem;font-weight:800;color:#4A90E2;margin-bottom:10px;">📖 Nội dung ôn tập theo SGK Cánh Diều Tập 2</h4>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:6px;">
+        <li style="font-size:.82rem;color:#555;display:flex;align-items:center;gap:8px;"><span>🔵</span> <span><strong>Đọc hiểu:</strong> Đoạn văn, bài thơ ngắn – trả lời câu hỏi</span></li>
+        <li style="font-size:.82rem;color:#555;display:flex;align-items:center;gap:8px;"><span>🟢</span> <span><strong>Luyện từ và câu:</strong> Từ loại, điền từ, sắp xếp câu, dấu câu</span></li>
+        <li style="font-size:.82rem;color:#555;display:flex;align-items:center;gap:8px;"><span>🟠</span> <span><strong>Chính tả – Vần:</strong> Nhận biết vần, âm đầu, quy tắc chính tả</span></li>
+        <li style="font-size:.82rem;color:#555;display:flex;align-items:center;gap:8px;"><span>🟣</span> <span><strong>Tập làm văn:</strong> Viết câu, đoạn văn, lời chào – hội thoại</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SCREEN 2: THƯ VIỆN ĐỀ THI
+     ============================================================ -->
+<section id="screen-library" class="screen">
+  <div class="main-container">
+
+    <div class="screen-header">
+      <button class="btn-back" id="btn-back-home" title="Về trang chủ">←</button>
+      <div>
+        <h2>📋 Thư viện đề thi</h2>
+        <p>Chọn đề phù hợp để bắt đầu luyện tập</p>
+      </div>
+    </div>
+
+    <div class="exam-cards-grid" id="exam-cards">
+      <!-- Render bởi JS -->
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SCREEN 3: GIAO DIỆN THI
+     ============================================================ -->
+<section id="screen-exam" class="screen">
+
+  <!-- Header khi thi (không dùng .app-header) -->
+  <div class="exam-header">
+    <div class="exam-header-inner">
+      <div class="exam-info-group">
+        <h2 id="exam-title">Đề thi</h2>
+        <p>👤 <span id="exam-student-name"></span></p>
+      </div>
+      <div class="timer-wrapper">
+        <span class="timer-label">⏱ Thời gian còn</span>
+        <div id="timer-display">00:00</div>
+      </div>
+    </div>
+    <!-- Progress -->
+    <div class="exam-progress-bar">
+      <div class="progress-fill" id="progress-bar" style="width:5%"></div>
+    </div>
+    <div class="progress-text-row">
+      <span class="progress-text" id="progress-text">Câu 1/20</span>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="question-body">
+
+    <!-- Part Label -->
+    <div class="question-part-label" id="question-part">Phần 1</div>
+
+    <!-- Question Card -->
+    <div class="question-card">
+      <div class="question-card-header">
+        <span id="question-number">Câu 1</span>
+        <span class="question-score-badge" id="question-score">0.5 điểm</span>
+      </div>
+      <div class="question-text-box" id="question-text">
+        <!-- Nội dung câu hỏi -->
+      </div>
+      <div class="options-list" id="options-container">
+        <!-- Các lựa chọn -->
+      </div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots-section">
+      <div class="nav-dots-label">🗺️ Bản đồ câu hỏi – Nhấn để chuyển nhanh</div>
+      <div class="nav-dots-grid" id="nav-dots">
+        <!-- Render bởi JS -->
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="exam-nav-btns">
+      <button class="btn-nav" id="btn-prev">← Câu trước</button>
+      <button class="btn-nav btn-nav-next" id="btn-next">Câu tiếp →</button>
+      <button class="btn-nav btn-submit-big" id="btn-submit-exam" style="display:none;">
+        ✅ Nộp bài
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SCREEN 4: KẾT QUẢ
+     ============================================================ -->
+<section id="screen-result" class="screen">
+
+  <!-- Hero kết quả -->
+  <div class="result-hero">
+    <div class="result-student-info">
+      <h2 id="result-student-name">Học sinh</h2>
+      <p>Lớp <span id="result-class"></span> · <span id="result-school"></span></p>
+      <p style="margin-top:4px;font-size:.8rem;opacity:.75;" id="result-exam-title"></p>
+      <p style="font-size:.75rem;opacity:.65;" id="result-date"></p>
+    </div>
+
+    <!-- Vòng tròn điểm -->
+    <div class="score-circle-wrapper">
+      <svg class="score-circle-svg" viewBox="0 0 120 120">
+        <circle class="score-circle-bg" cx="60" cy="60" r="54"/>
+        <circle id="score-circle-progress" cx="60" cy="60" r="54"/>
+      </svg>
+      <div class="score-circle-text">
+        <span class="score-number" id="result-score">0</span>
+        <span class="score-total">/ <span id="result-total">10</span></span>
+      </div>
+    </div>
+
+    <!-- Xếp loại -->
+    <div class="grade-badge" id="result-grade-badge">
+      <span id="result-grade-icon">🥇</span>
+      <span id="result-grade-text">Xuất sắc</span>
+    </div>
+  </div>
+
+  <div class="main-container" style="padding-top:36px;">
+
+    <!-- Thống kê nhanh -->
+    <div class="result-stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" id="stat-correct">0</div>
+        <div class="stat-label">Câu đúng</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">❌</div>
+        <div class="stat-value" id="stat-wrong">0</div>
+        <div class="stat-label">Câu sai</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⬜</div>
+        <div class="stat-value" id="stat-skipped">0</div>
+        <div class="stat-label">Bỏ trống</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-value" id="stat-time">0p 0s</div>
+        <div class="stat-label">Thời gian</div>
+      </div>
+    </div>
+
+    <!-- Nhận xét của giáo viên -->
+    <div class="result-comment-box" id="result-comment">
+      <!-- Nội dung nhận xét -->
+    </div>
+
+    <!-- Nút hành động -->
+    <div class="result-actions">
+      <button class="btn-result btn-retry" id="btn-retry">🔄 Làm lại</button>
+      <button class="btn-result btn-library-go" id="btn-new-exam">📋 Đề khác</button>
+      <button class="btn-result btn-home" id="btn-go-home">🏠 Trang chủ</button>
+    </div>
+
+    <!-- Chi tiết từng câu -->
+    <div class="result-details-section">
+      <h3>📝 Chi tiết kết quả từng câu</h3>
+      <div id="result-details">
+        <!-- Render bởi JS -->
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SCREEN 5: LỊCH SỬ
+     ============================================================ -->
+<section id="screen-history" class="screen">
+  <div class="main-container">
+
+    <div class="screen-header">
+      <button class="btn-back" id="btn-back-home-2" title="Về trang chủ">←</button>
+      <div>
+        <h2>📊 Lịch sử làm bài</h2>
+        <p>Theo dõi kết quả các lần thi</p>
+      </div>
+    </div>
+
+    <div class="history-toolbar">
+      <button class="btn-clear-history" onclick="clearHistory()">🗑️ Xóa lịch sử</button>
+    </div>
+
+    <div id="history-list">
+      <!-- Render bởi JS -->
+    </div>
+
+    <div style="text-align:center;margin-top:16px;">
+      <button class="btn btn-primary" style="max-width:200px;" id="btn-back-library">
+        📋 Vào thi ngay
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     MODAL XÁC NHẬN NỘP BÀI
+     ============================================================ -->
+<div class="modal-overlay" id="modal-overlay">
+
+  <div class="modal" id="modal-submit-confirm">
+    <div class="modal-icon">📤</div>
+    <h3>Xác nhận nộp bài?</h3>
+    <div class="submit-stats">
+      <div class="submit-stat-row">
+        <span>Tổng số câu</span>
+        <span id="modal-total">20</span>
+      </div>
+      <div class="submit-stat-row">
+        <span>Đã trả lời</span>
+        <span class="submit-stat-answered" id="modal-answered">0</span>
+      </div>
+      <div class="submit-stat-row">
+        <span>Chưa trả lời</span>
+        <span class="submit-stat-unanswered" id="modal-unanswered">0</span>
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-modal btn-modal-cancel" id="btn-cancel-submit">Làm tiếp</button>
+      <button class="btn-modal btn-modal-confirm" id="btn-confirm-submit">✅ Nộp bài ngay</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================================
+     TOAST CONTAINER
+     ============================================================ -->
+<div id="toast-container"></div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
